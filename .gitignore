@@ -1,0 +1,16 @@
+# Pasta de pacotes NuGet
+**/packages/*
+
+# Pastas de build
+[Bb]in/
+[Oo]bj/
+
+# Arquivos do Visual Studio
+*.suo
+*.user
+*.bak
+*.vspscc
+*.vssscc
+
+# Configurações do Visual Studio Cache
+.vs/
