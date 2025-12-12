@@ -10,7 +10,7 @@ bandas.Add("AC/DC", new List<int> { 10, 8, 9 });
 bandas.Add("Guns N' Roses", new List<int> { 10, 9, 10 });
 bandas.Add("The Beatles", new List<int>());
 
-void ExibeBoasVindas()
+void ExibirBoasVindas()
 {
     Console.WriteLine(@"
         
@@ -25,24 +25,24 @@ void ExibeBoasVindas()
     Console.WriteLine(msgDeBoasVindas);
 }
 
-void ExibeTitulo(string titulo)
+void ExibirTitulo(string titulo)
 {
     int quant = titulo.Length;
-    string borda = string.Empty.PadLeft(quant + 4, '=');
+    string borda = string.Empty.PadLeft(quant + 6, '=');
     Console.WriteLine(borda);
-    Console.WriteLine("= " + titulo + " =");
+    Console.WriteLine("== " + titulo + " ==");
     Console.WriteLine(borda + "\n");
 }
 
 void ExibirMenu()
 {
-    ExibeBoasVindas();
-    ExibeTitulo("Menu");
+    ExibirBoasVindas();
+    ExibirTitulo("Menu");
     Console.WriteLine("------------------------------------");
     Console.WriteLine("Digite 1 para registrar uma banda");
     Console.WriteLine("Digite 2 para listar bandas");
     Console.WriteLine("Digite 3 para avaliar uma banda");
-    Console.WriteLine("Digite 4 para ver media de uma banda");
+    Console.WriteLine("Digite 4 para ver a avaliação de uma banda");
     Console.WriteLine("Digite 0 para sair");
     Console.WriteLine("------------------------------------");
 
@@ -56,21 +56,24 @@ void ExibirMenu()
             break;
         case 2: ListarBandas();
             break;
-        case 3: Console.WriteLine("Você escolheu a opção " + opcaoNum);
+        case 3: AvaliarBanda();
             break;
-        case 4: Console.WriteLine("Você escolheu a opção " + opcaoNum);
+        case 4: VerAvaliacaoBanda();
             break;
         case 0: Console.WriteLine("Saindo...");
             break;
         default: Console.WriteLine("Opção " + opcaoNum + " não é válida!!!");
             break;
     }
+    Thread.Sleep(3000);
+    Console.Clear();
+    ExibirMenu();
 }
 
 void RegistrarBanda()
 {
     Console.Clear();
-    ExibeTitulo("Registro de Banda");
+    ExibirTitulo("Registro de Banda");
     Console.Write("Digite o nome da banda que deseja registrar: ");
     string nomeBanda = Console.ReadLine()!;
     bandas.Add(nomeBanda, new List<int>());
@@ -83,7 +86,7 @@ void RegistrarBanda()
 void ListarBandas()
 {
     Console.Clear();
-    ExibeTitulo("Listagem de Bandas");
+    ExibirTitulo("Listagem de Bandas");
     Console.WriteLine("--------------------------------");
     foreach(string banda in bandas.Keys)
     {
@@ -99,7 +102,7 @@ void ListarBandas()
 void AvaliarBanda()
 {
     Console.Clear();
-    ExibeTitulo("Avaliar de Banda");
+    ExibirTitulo("Avaliar Banda");
     Console.Write("Digite a banda que deseja avaliar: ");
     string nomeBanda = Console.ReadLine()!;
     if (bandas.ContainsKey(nomeBanda))
@@ -115,10 +118,42 @@ void AvaliarBanda()
     else
     {
         Console.WriteLine($"\nA banda {nomeBanda} não foi encontrada!");
-        Console.WriteLine("Digite qualquer tecla para voltar ao menu");
+        Console.WriteLine("Digite qualquer tecla para voltar ao menu...");
         Console.ReadKey();
         Console.Clear();
         ExibirMenu();
     }
 }
+
+void VerAvaliacaoBanda()
+{
+    Console.Clear();
+    ExibirTitulo("Avaliação de Banda");
+    Console.Write("Digite qual banda deseja ver a avaliação: ");
+    string nomeBanda = Console.ReadLine()!;
+    if (bandas.ContainsKey(nomeBanda))
+    {
+        List<int> notasBanda = bandas[nomeBanda];
+        if (notasBanda.Count == 0)
+        {
+            Console.WriteLine("A banda ainda não possui avaliação!");
+        } else
+        {
+            double media = Math.Round(notasBanda.Average());
+            Console.WriteLine($"\nA avaliação da banda {nomeBanda} é {media}");
+        }
+        Console.WriteLine("\n\nDigite qualquer tecla para voltar ao menu...");
+        Console.ReadKey();
+        Console.Clear();
+        ExibirMenu();
+    } else
+    {
+        Console.WriteLine($"\nA banda {nomeBanda} não foi encontrada!");
+        Console.WriteLine("Digite qualquer tecla para voltar ao menu...");
+        Console.ReadKey(); 
+        Console.Clear();
+        ExibirMenu();
+    }
+}
+
 ExibirMenu();
