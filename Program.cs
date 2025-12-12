@@ -95,4 +95,30 @@ void ListarBandas()
     Console.Clear();
     ExibirMenu();
 }
+
+void AvaliarBanda()
+{
+    Console.Clear();
+    ExibeTitulo("Avaliar de Banda");
+    Console.Write("Digite a banda que deseja avaliar: ");
+    string nomeBanda = Console.ReadLine()!;
+    if (bandas.ContainsKey(nomeBanda))
+    {
+        Console.Write($"Qual nota a banda {nomeBanda} merece?: ");
+        int nota = int.Parse(Console.ReadLine()!);
+        bandas[nomeBanda].Add(nota);
+        Console.WriteLine($"Nota {nota} registrada para a banda {nomeBanda}!");
+        Thread.Sleep(2000);
+        Console.Clear();
+        ExibirMenu();
+    }
+    else
+    {
+        Console.WriteLine($"\nA banda {nomeBanda} não foi encontrada!");
+        Console.WriteLine("Digite qualquer tecla para voltar ao menu");
+        Console.ReadKey();
+        Console.Clear();
+        ExibirMenu();
+    }
+}
 ExibirMenu();
