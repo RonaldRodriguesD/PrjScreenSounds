@@ -23,6 +23,14 @@ void ExibirBoasVindas()
 
     ");
     Console.WriteLine(msgDeBoasVindas);
+
+    Musica musica = new Musica();
+    musica.Nome = "November Rain";
+    musica.Artista = "Guns N' Roses";
+    musica.Duracao = 856;
+    musica.Disponivel = false;
+    Console.WriteLine(musica.DescricaoResumida);
+    musica.ExibirFichaTecnica();
 }
 
 void ExibirTitulo(string titulo)
@@ -98,7 +106,7 @@ void ListarBandas()
     Console.Clear();
     ExibirMenu();
 }
-
+    
 void AvaliarBanda()
 {
     Console.Clear();
