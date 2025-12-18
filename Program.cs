@@ -12,6 +12,7 @@ bandas.Add("The Beatles", new List<int>());
 
 void ExibirBoasVindas()
 {
+    
     Console.WriteLine(@"
         
 ░██████╗░█████╗░██████╗░███████╗███████╗███╗░░██╗  ░██████╗░█████╗░██╗░░░██╗███╗░░██╗██████╗░░██████╗
@@ -24,13 +25,41 @@ void ExibirBoasVindas()
     ");
     Console.WriteLine(msgDeBoasVindas);
 
-    Musica musica = new Musica();
-    musica.Nome = "November Rain";
-    musica.Artista = "Guns N' Roses";
-    musica.Duracao = 856;
-    musica.Disponivel = false;
-    Console.WriteLine(musica.DescricaoResumida);
-    musica.ExibirFichaTecnica();
+    Banda queen = new Banda("Queen");
+    Album albumQueen = new Album("A night at the opera");
+
+    Musica musica1 = new Musica(queen, "Love of my life")
+    {
+        Duracao = 213,
+        Disponivel = true,
+    };
+
+    Musica musica2 = new Musica(queen, "Bohemian Rhapsody")
+    {
+        Duracao = 356,
+        Disponivel = true,
+    };
+
+    //albumQueen.InserirMusica(musica1);
+    //albumQueen.InserirMusica(musica2);
+
+    //queen.AdicionarAlbum(albumQueen);
+    //queen.ExibirDiscografia();
+
+    Epsodio ep1 = new(2, "Técnicas de facilicitação", 45);
+    ep1.AdicionarConvidados("Maria");
+    ep1.AdicionarConvidados("João");
+
+    Epsodio ep2 = new(1, "Técnicas de aprendizado", 67);
+    ep2.AdicionarConvidados("José");
+    ep2.AdicionarConvidados("Pedro");
+
+    Podcast podcast = new("RonninTalks", "Ronald");
+    podcast.AdicionarEpsodio(ep1);
+    podcast.AdicionarEpsodio(ep2);
+    podcast.ExibirDetalhes();
+
+
 }
 
 void ExibirTitulo(string titulo)
@@ -164,4 +193,4 @@ void VerAvaliacaoBanda()
     }
 }
 
-ExibirMenu();
+ ExibirMenu();
