@@ -25,20 +25,20 @@ void ExibirBoasVindas()
     ");
     Console.WriteLine(msgDeBoasVindas);
 
-    Banda queen = new Banda("Queen");
-    Album albumQueen = new Album("A night at the opera");
+    //Banda queen = new Banda("Queen");
+    //Album albumQueen = new Album("A night at the opera");
 
-    Musica musica1 = new Musica(queen, "Love of my life")
-    {
-        Duracao = 213,
-        Disponivel = true,
-    };
+    //Musica musica1 = new Musica(queen, "Love of my life")
+    //{
+    //    Duracao = 213,
+    //    Disponivel = true,
+    //};
 
-    Musica musica2 = new Musica(queen, "Bohemian Rhapsody")
-    {
-        Duracao = 356,
-        Disponivel = true,
-    };
+    //Musica musica2 = new Musica(queen, "Bohemian Rhapsody")
+    //{
+    //    Duracao = 356,
+    //    Disponivel = true,
+    //};
 
     //albumQueen.InserirMusica(musica1);
     //albumQueen.InserirMusica(musica2);
@@ -46,18 +46,18 @@ void ExibirBoasVindas()
     //queen.AdicionarAlbum(albumQueen);
     //queen.ExibirDiscografia();
 
-    Epsodio ep1 = new(2, "Técnicas de facilicitação", 45);
-    ep1.AdicionarConvidados("Maria");
-    ep1.AdicionarConvidados("João");
+    //Epsodio ep1 = new(2, "Técnicas de facilicitação", 45);
+    //ep1.AdicionarConvidados("Maria");
+    //ep1.AdicionarConvidados("João");
 
-    Epsodio ep2 = new(1, "Técnicas de aprendizado", 67);
-    ep2.AdicionarConvidados("José");
-    ep2.AdicionarConvidados("Pedro");
+    //Epsodio ep2 = new(1, "Técnicas de aprendizado", 67);
+    //ep2.AdicionarConvidados("José");
+    //ep2.AdicionarConvidados("Pedro");
 
-    Podcast podcast = new("RonninTalks", "Ronald");
-    podcast.AdicionarEpsodio(ep1);
-    podcast.AdicionarEpsodio(ep2);
-    podcast.ExibirDetalhes();
+    //Podcast podcast = new("RonninTalks", "Ronald");
+    //podcast.AdicionarEpsodio(ep1);
+    //podcast.AdicionarEpsodio(ep2);
+    //podcast.ExibirDetalhes();
 
 
 }
@@ -65,9 +65,9 @@ void ExibirBoasVindas()
 void ExibirTitulo(string titulo)
 {
     int quant = titulo.Length;
-    string borda = string.Empty.PadLeft(quant + 6, '=');
+    string borda = string.Empty.PadLeft(quant + 10, '=');
     Console.WriteLine(borda);
-    Console.WriteLine("== " + titulo + " ==");
+    Console.WriteLine("==== " + titulo + " ====");
     Console.WriteLine(borda + "\n");
 }
 
